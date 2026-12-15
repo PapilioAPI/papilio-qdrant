@@ -72,7 +72,8 @@ def _review(
 ) -> Plan:
     dense, sparse, fields = settings
     if current is None:
-        return Plan(name, "missing", collection, tuple(fields))
+        fields_tuple = tuple(fields)
+        return Plan(name, "missing", collection, fields_tuple)
     params = current.config.params
     live_dense = params.vectors if isinstance(params.vectors, dict) else {}
     live_sparse = params.sparse_vectors or {}
@@ -123,14 +124,16 @@ def plan(
     store: Qdrant, collection: CollectionType, /, *, target: str | None = None
 ) -> Plan:
     name = _target(collection, target)
-    return _plan(store, name, collection, _settings(collection))
+    settings = _settings(collection)
+    return _plan(store, name, collection, settings)
 
 
 async def plan_async(
     store: AsyncQdrant, collection: CollectionType, /, *, target: str | None = None
 ) -> Plan:
     name = _target(collection, target)
-    return await _plan_async(store, name, collection, _settings(collection))
+    settings = _settings(collection)
+    return await _plan_async(store, name, collection, settings)
 
 
 def _require_compatible(change: Plan) -> None:
@@ -180,17 +183,13 @@ def _alias_changes(
         if entry.alias_name == alias:
             if entry.collection_name == to:
                 return []
-            operations.append(
-                models.DeleteAliasOperation(
-                    delete_alias=models.DeleteAlias(alias_name=alias)
-                )
-            )
+            delete_alias = models.DeleteAlias(alias_name=alias)
+            delete_operation = models.DeleteAliasOperation(delete_alias=delete_alias)
+            operations.append(delete_operation)
             break
-    operations.append(
-        models.CreateAliasOperation(
-            create_alias=models.CreateAlias(collection_name=to, alias_name=alias)
-        )
-    )
+    create_alias = models.CreateAlias(collection_name=to, alias_name=alias)
+    create_operation = models.CreateAliasOperation(create_alias=create_alias)
+    operations.append(create_operation)
     return operations
 
 

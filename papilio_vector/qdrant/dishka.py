@@ -30,7 +30,8 @@ class CollectionProvider(Provider):
     def __init__(self, store: Qdrant, /, *collections: type[Collection]) -> None:
         super().__init__(scope=Scope.APP)
         for collection in collections:
-            self.provide(_binder(store, collection), provides=collection)
+            binder = _binder(store, collection)
+            self.provide(binder, provides=collection)
 
 
 class AsyncCollectionProvider(Provider):
@@ -39,4 +40,5 @@ class AsyncCollectionProvider(Provider):
     ) -> None:
         super().__init__(scope=Scope.APP)
         for collection in collections:
-            self.provide(_async_binder(store, collection), provides=collection)
+            binder = _async_binder(store, collection)
+            self.provide(binder, provides=collection)

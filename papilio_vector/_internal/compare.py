@@ -11,13 +11,10 @@ def differences(
         path = f"{prefix}.{key}" if prefix else key
         current = actual.get(key)
         if isinstance(value, Mapping) and isinstance(current, Mapping):
-            changed.extend(
-                differences(
-                    cast(Mapping[str, object], value),
-                    cast(Mapping[str, object], current),
-                    prefix=path,
-                )
-            )
+            typed_value = cast(Mapping[str, object], value)
+            typed_current = cast(Mapping[str, object], current)
+            changes = differences(typed_value, typed_current, prefix=path)
+            changed.extend(changes)
         elif key not in actual or value != current:
             changed.append(path)
     return tuple(changed)

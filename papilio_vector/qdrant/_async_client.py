@@ -70,7 +70,8 @@ class AsyncQdrant:
 
     @classmethod
     def from_path(cls, path: str | Path, /) -> Self:
-        client = AsyncQdrantClient(path=str(path))
+        path_text = str(path)
+        client = AsyncQdrantClient(path=path_text)
         return cls._owned(client)
 
     async def close(self) -> None:
