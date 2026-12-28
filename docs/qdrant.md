@@ -64,6 +64,12 @@ types remain available as `papilio_qdrant.models`.
 
 ## Named vectors and hybrid search
 
+For weighted reciprocal rank fusion, use a server that supports the client’s
+ranking options. The HTTP integration suite verifies weighted pagination with
+Qdrant server and client 1.21.0. In the same fixture, server 1.16.3 returned
+equal scores for two candidates and successive requests disagreed on which
+candidate occupied the page. Do not rely on a stable order across tied scores.
+
 Store multiple vectors on the same point by their native names. Use
 `query(..., using="dense")` to search just one of them, or `hybrid()` to
 search a dense and a sparse vector and fuse their rankings in one request.
