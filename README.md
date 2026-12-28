@@ -4,26 +4,39 @@
     <img src="assets/banner-light.svg" width="540" alt="Papilio Qdrant">
   </picture>
   <h1>Papilio Qdrant</h1>
-  <p>Vector collections, payload filters and search for Qdrant.</p>
-
-[فارسی](README.fa.md) · [Verification plan](tests/README.md) · [MIT](LICENSE)
-
 </div>
 
-## Development status
+[فارسی](README.fa.md) · [Guides](docs/README.md) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
 
-This private scaffold provides an importable package for Python 3.11+.
-The feature API is still in design.
+Manage collections and search points with Qdrant clients, native filters and typed vector options.
 
-[Existing implementation](https://github.com/PapilioAPI/papilio-vector/tree/main/papilio_vector/qdrant)
+Construct payload filters locally. Use a collection with the distance metric and vector dimensions expected by the embedding model.
 
-## Local installation
+## Install from source
 
-Run these commands from the repository root in a virtual environment.
+Development build • Python >=3.11. Run in a virtual environment from the repository root.
 
 ```sh
 python -m pip install .
-python -c "import papilio_qdrant"
 ```
 
-A successful import exits silently.
+## Example
+
+```python
+from papilio_qdrant import match
+
+condition = match("group", "docs")
+assert condition.key == "group"
+```
+
+## Optional features
+
+`dishka`
+
+Example installation
+
+```sh
+python -m pip install ".[dishka]"
+```
+
+[Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-qdrant/issues)
